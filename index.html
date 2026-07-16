@@ -1,70 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TLG HR Dashboard</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html,body{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#000;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
-/* Dashboard fills the entire TV */
-iframe{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100vw;
-    height:100vh;
-    border:none;
-    display:none;
-    background:#fff;
-}
-
-iframe.active{
-    display:block;
-}
-
-/* Floating information bar */
-#info{
-    position:fixed;
-    top:10px;
-    left:10px;
-    right:10px;
-    height:42px;
-
-    background:rgba(0,0,0,.55);
-    color:#fff;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:0 18px;
-    border-radius:8px;
-
-    z-index:9999;
-    font-size:18px;
-    font-weight:bold;
-}
-
-</style>
-
-</head>
-
 <body>
 
 <div id="info">
@@ -72,65 +5,73 @@ iframe.active{
     <span>Next Page: <span id="count">170</span>s</span>
 </div>
 
+<!-- Dashboard 1 -->
 <iframe class="active"
 src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697222&SLIDEKEY=c27234c7a8e9c051f95c3698b5a3626f7dc8d78dba58ae2ee445246598fc4645&INTERVAL=25&AUTOPLAY=true">
 </iframe>
 
+<!-- Dashboard 2 -->
 <iframe
-src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697225&SLIDEKEY=6d6a159e71502a05ca88d2e050ca59ac218761231fda53245d70295f0752db17&INTERVAL=25&AUTOPLAY=true">
+src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697225&SLIDEKEY=6d6a159e71502a05ca88d2e050ca59ac218761231fda53245d70295f0752db17&INTERVAL=25&AUTOPLAY=true&INCLUDETITLE=true&INCLUDEDESC=true&SOCIALWIDGETS=false">
+</iframe>
+
+<!-- Dashboard 3 -->
+<iframe
+src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024817183&SLIDEKEY=c3ee808a71441c440adcf1e79dd7f00422c31c0f8507f9f4d9a3213a55984379&INTERVAL=25&AUTOPLAY=true&INCLUDETITLE=true&INCLUDEDESC=true&SOCIALWIDGETS=false">
 </iframe>
 
 <script>
 
-const titles=[
-"Timesheets",
-"Employee Database"
+const titles = [
+    "Timesheets",
+    "Employee Database",
+    "Site Visit"
 ];
 
-const frames=document.querySelectorAll("iframe");
+const frames = document.querySelectorAll("iframe");
 
-let current=0;
-let remaining=170;
+let current = 0;
+let remaining = 170;
 
 function show(index){
 
-frames.forEach(f=>f.classList.remove("active"));
+    frames.forEach(frame => frame.classList.remove("active"));
 
-frames[index].classList.add("active");
+    frames[index].classList.add("active");
 
-document.getElementById("title").textContent=titles[index];
+    document.getElementById("title").textContent = titles[index];
 
-current=index;
+    current = index;
 
-remaining=170;
-
+    remaining = 170;
 }
 
-setInterval(()=>{
+setInterval(() => {
 
-remaining--;
+    remaining--;
 
-document.getElementById("count").textContent=remaining;
+    document.getElementById("count").textContent = remaining;
 
-if(remaining<=0){
+    if(remaining <= 0){
 
-show((current+1)%frames.length);
+        show((current + 1) % frames.length);
 
-}
+    }
 
 },1000);
 
 /* Fullscreen */
+
 document.documentElement.requestFullscreen?.().catch(()=>{});
 
-/* Keep screen awake (supported browsers) */
+/* Keep Screen Awake */
+
 if("wakeLock" in navigator){
 
-navigator.wakeLock.request("screen").catch(()=>{});
+    navigator.wakeLock.request("screen").catch(()=>{});
 
 }
 
 </script>
 
 </body>
-</html>
