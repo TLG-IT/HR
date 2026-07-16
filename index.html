@@ -22,7 +22,7 @@ html,body{
     font-family:Arial,Helvetica,sans-serif;
 }
 
-/* Fullscreen Dashboard */
+/* Dashboard fills the entire TV */
 iframe{
     position:fixed;
     top:0;
@@ -38,7 +38,7 @@ iframe.active{
     display:block;
 }
 
-/* Floating Header */
+/* Floating information bar */
 #info{
     position:fixed;
     top:10px;
@@ -54,13 +54,11 @@ iframe.active{
     align-items:center;
 
     padding:0 18px;
-
     border-radius:8px;
 
+    z-index:9999;
     font-size:18px;
     font-weight:bold;
-
-    z-index:9999;
 }
 
 </style>
@@ -71,17 +69,17 @@ iframe.active{
 
 <div id="info">
     <span id="title">Timesheets</span>
-    <span>Next Page: <span id="count">15</span>s</span>
+    <span>Next Page: <span id="count">170</span>s</span>
 </div>
 
 <!-- Dashboard 1 -->
 <iframe class="active"
-src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697222&SLIDEKEY=c27234c7a8e9c051f95c3698b5a3626f7dc8d78dba58ae2ee445246598fc4645&INTERVAL=25&AUTOPLAY=true&INCLUDETITLE=true&INCLUDEDESC=true">
+src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697222&SLIDEKEY=c27234c7a8e9c051f95c3698b5a3626f7dc8d78dba58ae2ee445246598fc4645&INTERVAL=25&AUTOPLAY=true">
 </iframe>
 
 <!-- Dashboard 2 -->
 <iframe
-src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697225&SLIDEKEY=6d6a159e71502a05ca88d2e050ca59ac218761231fda53245d70295f0752db17&INTERVAL=25&AUTOPLAY=true&INCLUDETITLE=true&INCLUDEDESC=true&SOCIALWIDGETS=false">
+src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024697225&SLIDEKEY=6d6a159e71502a05ca88d2e050ca59ac218761231fda53245d70295f0752db17&INTERVAL=25&AUTOPLAY=true">
 </iframe>
 
 <!-- Dashboard 3 -->
@@ -91,60 +89,54 @@ src="https://analytics.zoho.com/ZDBSlideshow.cc?SLIDEID=2298565000024817183&SLID
 
 <script>
 
-const titles = [
-    "Timesheets",
-    "Employee Database",
-    "Site Visit"
+const titles=[
+"Timesheets",
+"Employee Database",
+"Site Visit"
 ];
 
-const frames = document.querySelectorAll("iframe");
+const frames=document.querySelectorAll("iframe");
 
-let current = 0;
-let remaining = 15;
+let current=0;
+let remaining=170;
 
 function show(index){
 
-    frames.forEach(frame => frame.classList.remove("active"));
+frames.forEach(f=>f.classList.remove("active"));
 
-    frames[index].classList.add("active");
+frames[index].classList.add("active");
 
-    document.getElementById("title").textContent = titles[index];
+document.getElementById("title").textContent=titles[index];
 
-    current = index;
+current=index;
 
-    remaining = 15;
+remaining=170;
+
+document.getElementById("count").textContent=remaining;
 
 }
 
-setInterval(() => {
+setInterval(()=>{
 
-    remaining--;
+remaining--;
 
-    document.getElementById("count").textContent = remaining;
+document.getElementById("count").textContent=remaining;
 
-    if(remaining <= 0){
+if(remaining<=0){
 
-        show((current + 1) % frames.length);
+show((current+1)%frames.length);
 
-    }
+}
 
 },1000);
 
-/* Fullscreen after first click */
-document.addEventListener("click", () => {
-
-    if (!document.fullscreenElement) {
-
-        document.documentElement.requestFullscreen();
-
-    }
-
-}, { once: true });
+/* Fullscreen */
+document.documentElement.requestFullscreen?.().catch(()=>{});
 
 /* Keep screen awake (supported browsers) */
-if ("wakeLock" in navigator) {
+if("wakeLock" in navigator){
 
-    navigator.wakeLock.request("screen").catch(() => {});
+navigator.wakeLock.request("screen").catch(()=>{});
 
 }
 
